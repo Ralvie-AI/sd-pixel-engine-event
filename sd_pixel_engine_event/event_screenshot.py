@@ -5,8 +5,7 @@ import time
 from datetime import datetime, timezone
 
 from sd_pixel_engine_event.const import EVENT_SCREENSHOT_FOLDER_USER, INTERVAL
-from sd_pixel_engine_event.utils import get_image_name_to_utc, capture_active_window_screenshot, capture_fullscreen
-import requests
+from sd_pixel_engine_event.utils import capture_active_window_screenshot, capture_fullscreen
 
 logger = logging.getLogger(__name__)
 

@@ -3,7 +3,6 @@ import argparse
 import shutil
 import logging 
 import threading
-from datetime import time
 
 from sd_core.log import setup_logging
 from sd_pixel_engine_event.event_screenshot import EventScreenShot
