@@ -1,11 +1,14 @@
 import logging
 import os
 import time
+import threading
 
 from datetime import datetime, timezone
 
 from sd_pixel_engine_event.const import EVENT_SCREENSHOT_FOLDER_USER, INTERVAL
 from sd_pixel_engine_event.utils import capture_active_window_screenshot
+from sd_main.sd_desktop.process_supervisor import stop_all_children_if_parent_killed
+
 logger = logging.getLogger(__name__)
 
 
@@ -13,6 +16,8 @@ class EventScreenShot:
     def __init__(self, user_id, is_ocr_text_enabled=True):
         self.user_id = user_id
         self.is_ocr_text_enabled = is_ocr_text_enabled
+
+        threading.Thread(target=stop_all_children_if_parent_killed, daemon=True).start()
 
     def run(self):
         next_capture = time.monotonic()
